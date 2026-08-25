@@ -57,7 +57,11 @@ class AuthController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
+<<<<<<< HEAD
         $request->session()->regenarateToken();
+=======
+        $request->session()->regenerateToken();
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
 
         return redirect()->route('login');
     }

@@ -9,10 +9,27 @@ use App\Http\Requests\UserRequest;
 
 class UserController extends Controller
 {
+<<<<<<< HEAD
     public function index()
     {
         $users = User::orderBy('name', 'asc')->paginate(10);
         return view('users.index', compact('users'));
+=======
+    public function index(Request $request)
+    {
+        $search = $request->get('search');
+
+        $users = User::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            })
+            ->orderBy('name', 'asc')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('users.index', compact('users', 'search'));
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
     }
 
     public function create()
@@ -31,7 +48,11 @@ class UserController extends Controller
         ]);
 
         return redirect()
+<<<<<<< HEAD
             ->route('user.index')
+=======
+            ->route('users.index')
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
             ->with('success', 'Usuário cadastrado com sucesso!');
     }
 

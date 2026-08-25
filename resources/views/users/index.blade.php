@@ -8,6 +8,19 @@
     <a href="{{ route('users.create') }}" class="btn btn-primary">Novo Usuário</a>
 </div>
 
+<<<<<<< HEAD
+=======
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form action="{{ route('users.index') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Pesquisar por nome ou e-mail..." value="{{ $search ?? '' }}">
+            <button class="btn btn-secondary" type="submit">Pesquisar</button>
+            <a href="{{ route('users.index') }}" class="btn btn-outline-secondary">Limpar</a>
+        </form>
+    </div>
+</div>
+
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
 <div class="card shadow-sm">
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -41,9 +54,15 @@
 
                                  <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-warning">Editar</a>
 
+<<<<<<< HEAD
                                  @if(auth()->user() !== $user->id)
                                     <form action="{{ route('users.destroy', $user) }}"
                                     method="POST" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este usuário?')">
+=======
+                                 @if(auth()->user()->id !== $user->id)
+                                    <form action="{{ route('users.destroy', $user) }}"
+                                    method="POST" class="d-inline form-delete">
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
 
                                         @csrf
                                         @method('DELETE')

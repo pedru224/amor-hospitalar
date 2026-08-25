@@ -4,6 +4,10 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+<<<<<<< HEAD
+=======
+use Illuminate\Validation\Rule;
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
 
 class UserRequest extends FormRequest
 {
@@ -22,7 +26,11 @@ class UserRequest extends FormRequest
      */
     public function rules(): array
     {
+<<<<<<< HEAD
         $userId = $this->route('usuario')?->id;
+=======
+        $userId = $this->route('user')?->id;
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
 
         return [
             'name' => ['required', 'string', 'max:255'],

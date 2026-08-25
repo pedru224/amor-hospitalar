@@ -55,7 +55,11 @@
 
                             <div class="mb-3 form-check">
                                 <input type="checkbox" class="form-check-input" id="remember" name="remember">
+<<<<<<< HEAD
                                 <label for="remember" class="form-check-label">Lembrar de Mim</label>
+=======
+                                <label for="remember" class="form-check-label">Lembrar de Min</label>
+>>>>>>> 0c703b4c9bee7ee22296c97d3f05047a57c06996
                             </div>
 
                             <button type="submit" class="btn btn-primary w-100">
